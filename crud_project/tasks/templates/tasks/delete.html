@@ -1,0 +1,9 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<p class="text-lg mb-4">Are you sure you want to delete "<strong>{{ task.title }}</strong>"?</p>
+<form method="POST" class="flex justify-between">
+  {% csrf_token %}
+  <a href="{% url 'index' %}" class="text-gray-500">Cancel</a>
+  <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Delete</button>
+</form>
+{% endblock %}
